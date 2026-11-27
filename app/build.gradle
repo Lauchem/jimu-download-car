@@ -1,0 +1,86 @@
+plugins {
+    id "com.android.application"
+}
+
+def platformStore = file("${rootProject.projectDir}/signing/aosp-platform/platform.jks")
+
+android {
+    namespace "com.uestcit.download"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.uestcit.download.car"
+        // 对齐 753 车机 API 27/28
+        minSdk 27
+        targetSdk 28
+        // 1.2.0：车机 UI 美化 + 首页可自定义快捷卡片
+        // 1.3.0：1920x1080 大屏适配，6 张方形饱满卡片，字号/图标/配色放大提亮
+        // 1.4.0：快捷卡片改一行 5 张（默认 5 张铺满一行）+ 卡片上下左右间距
+        // 1.5.0：日/夜间一键切换（attr 换肤）；网页文件管理器（热点+浏览器在线管理外部存储）
+        // 1.5.1：改用 AOSP test platform 证书签名，sharedUserId=system 生效，车机可直接安装
+        // 1.6.0：添加卡片改小卡片网格；日间状态栏可见性修复；网页文件管理器重写（浏览/查看/复制粘贴/重命名/下载/悬浮上传）；二维码传 APK 历史管理；局域网地址清单
+        // 1.6.2：空文件上传修复；根目录按钮恢复；网页主题与 App 日/夜统一；
+        //        安装结果弹窗跟随主题；历史记录显示位置并可设为核心目录
+        // 1.6.3：默认目录固定为上传目录（历史去掉主目录按钮）；网页新增「主目录」快捷入口；
+        //        安装结果/确认弹窗重做；历史 APK 图标卡片化；应用管理/详情/U盘/未知来源统一卡片网格；
+        //        应用详情新增「备份」到与默认目录同级的 backups 目录；添加卡片弹窗分类+间距
+        // 1.7.0：应用管理改左列表+右详情面板，支持列表/网格切换，点击弹居中悬浮窗展示丰富信息
+        //        （含签名指纹/SHA-256、SDK/进程/时间戳）；新增本机信息页（CPU/内存/存储+系统/硬件/
+        //        显示/存储/网络/传感器/系统属性），接入设置与首页快捷卡
+        // 1.8.0：列表视图不弹窗、网格视图全宽等高卡片且不显示右栏；默认快捷卡改为
+        //        应用管理/扫码传APK/文件传输/U盘安装/本机信息；新增搜索本机APK；
+        //        新增调测模式开关（默认关闭+警告），控制调试地址显示，支持快捷卡
+        // 正式版：版本体系重置为 1.2.0，此前 v1.2~v1.10.4 均为内部测试版
+        // versionCode 20：高于服务端 latest.json 的 18，避免自更新检测误报"有更新版本"
+        versionCode 20
+        versionName "1.2.0"
+    }
+
+    // AOSP test platform 密钥（signing/aosp-platform/platform.jks 已就位）
+    // 证书 SHA-256: c8a2e9bc...92ab8，与车机 framework-res 平台签名一致
+    signingConfigs {
+        platform {
+            if (platformStore.exists()) {
+                storeFile platformStore
+                storePassword "android"
+                keyAlias "platform"
+                keyPassword "android"
+                enableV1Signing false
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (platformStore.exists()) {
+                signingConfig signingConfigs.platform
+            }
+        }
+        debug {
+            minifyEnabled false
+            if (platformStore.exists()) {
+                signingConfig signingConfigs.platform
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "androidx.recyclerview:recyclerview:1.3.2"
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+    implementation "com.google.android.material:material:1.11.0"
+    // 仅 encode 二维码（车机无摄像头，不做扫码）
+    implementation "com.google.zxing:core:3.5.3"
+    // AdaptAPI：热点能力/客户端；开热点仍走 WifiManager 反射。
+    // 工程内 libs/：本模块可独立开源构建，不依赖兄弟仓 docs/jars 路径。
+    compileOnly files("${rootProject.projectDir}/libs/ecarx.adapterapi.jar")
+}

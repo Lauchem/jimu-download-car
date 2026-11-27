@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ 日间主题（默认）：attr 指向浅色配色 ============ -->
+    <style name="Theme.UestcitDownload" parent="Theme.AppCompat.NoActionBar">
+        <item name="cBg">@color/day_bg</item>
+        <item name="cBgElevated">@color/day_bg_elevated</item>
+        <item name="cPanel">@color/day_panel</item>
+        <item name="cPanelHover">@color/day_panel_hover</item>
+        <item name="cPanelStroke">@color/day_panel_stroke</item>
+        <item name="cAccent">@color/day_accent</item>
+        <item name="cAccentPressed">@color/day_accent_pressed</item>
+        <item name="cTextPrimary">@color/day_text_primary</item>
+        <item name="cTextSecondary">@color/day_text_secondary</item>
+        <item name="cTextMuted">@color/day_text_muted</item>
+        <item name="cDivider">@color/day_divider</item>
+        <item name="cStatusOk">@color/day_status_ok</item>
+        <item name="cStatusWarn">@color/day_status_warn</item>
+        <item name="cStatusInfo">@color/day_status_info</item>
+        <item name="cStatusDanger">@color/day_status_danger</item>
+        <item name="cLogBg">@color/day_log_bg</item>
+        <item name="cPillBg">@color/day_pill_bg</item>
+
+        <item name="android:windowBackground">?attr/cBg</item>
+        <item name="android:statusBarColor">@color/day_status_bar</item>
+        <item name="android:navigationBarColor">?attr/cBgElevated</item>
+        <!-- 该车机 ROM 不生效，保留 false：状态栏图标始终白色，配深色底 -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">?attr/cAccent</item>
+        <item name="colorAccent">?attr/cAccent</item>
+        <item name="android:textColorPrimary">?attr/cTextPrimary</item>
+        <item name="android:textColorSecondary">?attr/cTextSecondary</item>
+        <item name="android:textColorHint">?attr/cTextMuted</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="alertDialogTheme">@style/Theme.Uestcit.Dialog.Day</item>
+    </style>
+
+    <!-- ============ 夜间主题：attr 指向深色配色 ============ -->
+    <style name="Theme.UestcitDownload.Night" parent="Theme.AppCompat.NoActionBar">
+        <item name="cBg">@color/night_bg</item>
+        <item name="cBgElevated">@color/night_bg_elevated</item>
+        <item name="cPanel">@color/night_panel</item>
+        <item name="cPanelHover">@color/night_panel_hover</item>
+        <item name="cPanelStroke">@color/night_panel_stroke</item>
+        <item name="cAccent">@color/night_accent</item>
+        <item name="cAccentPressed">@color/night_accent_pressed</item>
+        <item name="cTextPrimary">@color/night_text_primary</item>
+        <item name="cTextSecondary">@color/night_text_secondary</item>
+        <item name="cTextMuted">@color/night_text_muted</item>
+        <item name="cDivider">@color/night_divider</item>
+        <item name="cStatusOk">@color/night_status_ok</item>
+        <item name="cStatusWarn">@color/night_status_warn</item>
+        <item name="cStatusInfo">@color/night_status_info</item>
+        <item name="cStatusDanger">@color/night_status_danger</item>
+        <item name="cLogBg">@color/night_log_bg</item>
+        <item name="cPillBg">@color/night_pill_bg</item>
+
+        <item name="android:windowBackground">?attr/cBg</item>
+        <item name="android:statusBarColor">@color/night_status_bar</item>
+        <item name="android:navigationBarColor">?attr/cBgElevated</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">?attr/cAccent</item>
+        <item name="colorAccent">?attr/cAccent</item>
+        <item name="android:textColorPrimary">?attr/cTextPrimary</item>
+        <item name="android:textColorSecondary">?attr/cTextSecondary</item>
+        <item name="android:textColorHint">?attr/cTextMuted</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="alertDialogTheme">@style/Theme.Uestcit.Dialog.Night</item>
+    </style>
+
+    <!-- 安装结果等弹窗：跟随日/夜主题，不再出现系统灰框 -->
+    <style name="Theme.Uestcit.Dialog.Day" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:background">@color/day_panel</item>
+        <item name="android:textColorPrimary">@color/day_text_primary</item>
+        <item name="android:textColorSecondary">@color/day_text_secondary</item>
+        <item name="colorAccent">@color/day_accent</item>
+    </style>
+
+    <style name="Theme.Uestcit.Dialog.Night" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:background">@color/night_panel</item>
+        <item name="android:textColorPrimary">@color/night_text_primary</item>
+        <item name="android:textColorSecondary">@color/night_text_secondary</item>
+        <item name="colorAccent">@color/night_accent</item>
+    </style>
+
+    <!-- 完全自定义的结果/确认框：透明窗体，由布局自身画卡片 -->
+    <style name="Theme.Uestcit.Dialog.Custom" parent="Theme.AppCompat.Dialog">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+
+    <!-- 车机大触控按钮 56dp -->
+    <style name="Widget.Uestcit.Button.Accent" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_btn_accent</item>
+        <item name="android:textColor">?attr/cBg</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingLeft">26dp</item>
+        <item name="android:paddingRight">26dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.Uestcit.Button.Ghost" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_btn_ghost</item>
+        <item name="android:textColor">?attr/cTextPrimary</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingLeft">26dp</item>
+        <item name="android:paddingRight">26dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.Uestcit.Button.Chip" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textColor">?attr/cAccent</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">18dp</item>
+        <item name="android:paddingRight">18dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Text.Uestcit.Section" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">?attr/cTextPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

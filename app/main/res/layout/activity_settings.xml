@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/cBg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="?attr/cBgElevated"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingRight="24dp">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/Widget.Uestcit.Button.Ghost"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="88dp"
+            android:text="@string/back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/settings_title"
+            android:textColor="?attr/cTextPrimary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/cDivider" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingLeft="24dp"
+        android:paddingTop="16dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 关于与更新卡片 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_section_update"
+                    android:textColor="?attr/cAccent"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_local_version"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:textColor="?attr/cTextPrimary"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/text_update_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/update_idle"
+                    android:textColor="?attr/cTextSecondary"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_check_update"
+                        style="@style/Widget.Uestcit.Button.Ghost"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:text="@string/check_update" />
+
+                    <Button
+                        android:id="@+id/btn_download_update"
+                        style="@style/Widget.Uestcit.Button.Accent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginLeft="12dp"
+                        android:enabled="false"
+                        android:text="@string/download_install" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:background="?attr/cDivider" />
+
+                <TextView
+                    android:id="@+id/btn_toggle_disclaimer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:text="@string/settings_disclaimer_toggle"
+                    android:textColor="?attr/cTextSecondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/text_disclaimer_full"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/disclaimer_full"
+                    android:textColor="?attr/cTextSecondary"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 安全工具卡片 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingTop="16dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:text="@string/settings_section_security"
+                    android:textColor="?attr/cAccent"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_app_manage"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_device_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_mem_stats"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_unknown_sources"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_local_apk"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_qr_apk_transfer"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_usb_apk_install"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_file_xfer"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+            </LinearLayout>
+
+            <!-- 厂内工具卡片 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingTop="16dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:text="@string/settings_section_factory"
+                    android:textColor="?attr/cAccent"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <include layout="@layout/item_debug_switch"
+                    android:id="@+id/row_debug_mode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_open_diagnostic"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+
+                <include layout="@layout/item_setting_row"
+                    android:id="@+id/row_reboot_ihu"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/text_settings_log"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/cLogBg"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingLeft="24dp"
+        android:paddingTop="10dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="10dp"
+        android:textColor="?attr/cTextMuted"
+        android:textSize="12sp" />
+</LinearLayout>

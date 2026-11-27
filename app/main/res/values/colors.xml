@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== 日间配色（Theme.UestcitDownload 默认） ===== -->
+    <color name="day_bg">#F4F7FA</color>
+    <color name="day_bg_elevated">#FFFFFF</color>
+    <!-- 状态栏：车机 ROM 忽略 windowLightStatusBar，白底白字不可见；
+         日间也用深色品牌底 + 白色图标，保证时间/信号始终清晰 -->
+    <color name="day_status_bar">#168260</color>
+    <color name="night_status_bar">#16202F</color>
+    <color name="day_panel">#FFFFFF</color>
+    <color name="day_panel_hover">#EDF3F8</color>
+    <color name="day_panel_stroke">#DCE5EE</color>
+    <color name="day_accent">#1D9E75</color>
+    <color name="day_accent_pressed">#168260</color>
+    <color name="day_text_primary">#16202F</color>
+    <color name="day_text_secondary">#53657A</color>
+    <color name="day_text_muted">#8A9BAC</color>
+    <color name="day_divider">#E1E8F0</color>
+    <color name="day_status_ok">#1D9E75</color>
+    <color name="day_status_warn">#B47A16</color>
+    <color name="day_status_info">#2A6BC4</color>
+    <color name="day_status_danger">#C4384B</color>
+    <color name="day_log_bg">#EAF0F5</color>
+    <color name="day_pill_bg">#E3F4ED</color>
+
+    <!-- ===== 夜间配色（Theme.UestcitDownload.Night） ===== -->
+    <color name="night_bg">#101825</color>
+    <color name="night_bg_elevated">#16202F</color>
+    <color name="night_panel">#1B2839</color>
+    <color name="night_panel_hover">#233349</color>
+    <color name="night_panel_stroke">#2B3C54</color>
+    <color name="night_accent">#33C7A5</color>
+    <color name="night_accent_pressed">#2AA98C</color>
+    <color name="night_text_primary">#E6EDF5</color>
+    <color name="night_text_secondary">#94A6BA</color>
+    <color name="night_text_muted">#60748C</color>
+    <color name="night_divider">#26364D</color>
+    <color name="night_status_ok">#33C7A5</color>
+    <color name="night_status_warn">#F2C579</color>
+    <color name="night_status_info">#96C7F2</color>
+    <color name="night_status_danger">#EF9FAC</color>
+    <color name="night_log_bg">#0C131E</color>
+    <color name="night_pill_bg">#143A34</color>
+
+    <!-- ===== 快捷卡片图标底色/前景（两种主题共用，无需切换） ===== -->
+    <color name="short_apps">#2A6BC4</color>
+    <color name="short_mem">#95631F</color>
+    <color name="short_qr">#1F8064</color>
+    <color name="short_usb">#713F98</color>
+    <color name="short_unknown">#A33F4F</color>
+    <color name="short_update">#248355</color>
+    <color name="short_diag">#6B6B2E</color>
+    <color name="short_reboot">#956127</color>
+    <color name="short_file">#1B6E86</color>
+    <color name="short_device">#285F9E</color>
+    <color name="short_local_apk">#B4632A</color>
+    <color name="short_apps_fg">#DCEBFF</color>
+    <color name="short_mem_fg">#FFE2AE</color>
+    <color name="short_qr_fg">#B6F0E0</color>
+    <color name="short_usb_fg">#ECD4FA</color>
+    <color name="short_unknown_fg">#FFD2DA</color>
+    <color name="short_update_fg">#C4F2D6</color>
+    <color name="short_diag_fg">#F0F0C0</color>
+    <color name="short_reboot_fg">#FFE2AE</color>
+    <color name="short_file_fg">#CDEBF5</color>
+
+    <!-- 编辑态角标 / 拖拽 / 启动图标 -->
+    <color name="edit_badge">#E24B4A</color>
+    <color name="edit_handle">#6B7D94</color>
+    <color name="ic_launcher_bg">#FF0E141C</color>
+</resources>

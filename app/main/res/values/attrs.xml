@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="cBg" format="color" />
+    <attr name="cBgElevated" format="color" />
+    <attr name="cPanel" format="color" />
+    <attr name="cPanelHover" format="color" />
+    <attr name="cPanelStroke" format="color" />
+    <attr name="cAccent" format="color" />
+    <attr name="cAccentPressed" format="color" />
+    <attr name="cTextPrimary" format="color" />
+    <attr name="cTextSecondary" format="color" />
+    <attr name="cTextMuted" format="color" />
+    <attr name="cDivider" format="color" />
+    <attr name="cStatusOk" format="color" />
+    <attr name="cStatusWarn" format="color" />
+    <attr name="cStatusInfo" format="color" />
+    <attr name="cStatusDanger" format="color" />
+    <attr name="cLogBg" format="color" />
+    <!-- 状态徽标底色：日间浅薄荷底、夜间深薄荷底，跟随主题 -->
+    <attr name="cPillBg" format="color" />
+</resources>

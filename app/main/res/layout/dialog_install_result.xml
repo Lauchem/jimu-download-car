@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 安装结果/确认弹窗：所有子 View 给足固定高度，且父容器不裁剪，
+     避免 Dialog 测量时把底部按钮压掉一半 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dlg_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:gravity="center_horizontal"
+    android:minWidth="560dp"
+    android:maxWidth="900dp"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <FrameLayout
+        android:id="@+id/dlg_icon_wrap"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@drawable/bg_icon_tile">
+
+        <ImageView
+            android:id="@+id/dlg_icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/install_result_ok_title"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_check" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/dlg_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="@string/install_result_ok_title"
+        android:textColor="?attr/cTextPrimary"
+        android:textSize="23sp"
+        android:textStyle="bold" />
+
+    <!-- 长文件名/长结果文案：左对齐自动换行，最多 10 行；
+         不用 ScrollView，它的 maxHeight 在 Dialog 里会干扰测量并压缩按钮 -->
+    <TextView
+        android:id="@+id/dlg_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="?attr/cLogBg"
+        android:ellipsize="end"
+        android:gravity="start|center_vertical"
+        android:lineSpacingExtra="4dp"
+        android:maxLines="10"
+        android:minHeight="80dp"
+        android:padding="16dp"
+        android:textColor="?attr/cTextSecondary"
+        android:textIsSelectable="true"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_marginTop="24dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/dlg_cancel"
+            style="@style/Widget.Uestcit.Button.Ghost"
+            android:background="@drawable/bg_btn_dialog_cancel"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:minHeight="80dp"
+            android:layout_marginRight="14dp"
+            android:layout_weight="1"
+            android:text="@string/app_dlg_cancel"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/dlg_ok"
+            style="@style/Widget.Uestcit.Button.Accent"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:minHeight="80dp"
+            android:layout_weight="1"
+            android:text="@string/app_dlg_ok" />
+    </LinearLayout>
+</LinearLayout>
