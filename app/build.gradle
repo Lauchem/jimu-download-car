@@ -36,8 +36,8 @@ android {
         versionName "1.2.0"
     }
 
-    // AOSP test platform 密钥（signing/aosp-platform/platform.jks 已就位）
-    // 证书 SHA-256: c8a2e9bc...92ab8，与车机 framework-res 平台签名一致
+    // AOSP test platform 密钥：请自备 platform.jks 放到 signing/aosp-platform/
+    // 参考证书 SHA-256: c8a2e9bc...92ab8（需与车机 framework-res 平台签名一致）
     signingConfigs {
         platform {
             if (platformStore.exists()) {
