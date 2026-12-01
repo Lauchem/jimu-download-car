@@ -76,20 +76,17 @@ public class SettingsActivity extends ThemeActivity {
                 R.string.settings_usb_apk_hint, R.drawable.ic_shortcut_usb, R.color.short_usb);
         bindRow(R.id.row_file_xfer, R.string.settings_file_xfer_entry,
                 R.string.settings_file_xfer_hint, R.drawable.ic_shortcut_file, R.color.short_file);
+        bindRow(R.id.row_auto_start, R.string.settings_auto_start_entry,
+                R.string.settings_auto_start_hint, R.drawable.ic_shortcut_auto_start,
+                R.color.short_auto_start);
+        bindRow(R.id.row_junk, R.string.settings_junk_entry,
+                R.string.settings_junk_hint, R.drawable.ic_shortcut_junk,
+                R.color.short_junk);
         bindRow(R.id.row_open_diagnostic, R.string.settings_diagnostic_entry,
                 R.string.settings_diagnostic_hint, R.drawable.ic_shortcut_diag, R.color.short_diag);
         bindRow(R.id.row_reboot_ihu, R.string.settings_reboot_entry,
                 R.string.settings_reboot_hint, R.drawable.ic_shortcut_reboot, R.color.short_reboot);
         bindDebugSwitch();
-
-        final TextView disclaimer = findViewById(R.id.text_disclaimer_full);
-        final TextView toggle = findViewById(R.id.btn_toggle_disclaimer);
-        toggle.setOnClickListener(v -> {
-            boolean show = disclaimer.getVisibility() == View.GONE;
-            disclaimer.setVisibility(show ? View.VISIBLE : View.GONE);
-            toggle.setText(getString(show ? R.string.settings_disclaimer_hide
-                    : R.string.settings_disclaimer_toggle));
-        });
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         findViewById(R.id.btn_check_update).setOnClickListener(v -> checkUpdate());
@@ -110,6 +107,10 @@ public class SettingsActivity extends ThemeActivity {
                 startActivity(new Intent(this, UsbApkInstallActivity.class)));
         findViewById(R.id.row_file_xfer).setOnClickListener(v ->
                 startActivity(new Intent(this, FileTransferActivity.class)));
+        findViewById(R.id.row_auto_start).setOnClickListener(v ->
+                startActivity(new Intent(this, BootAutoStartActivity.class)));
+        findViewById(R.id.row_junk).setOnClickListener(v ->
+                startActivity(new Intent(this, JunkCleanActivity.class)));
         findViewById(R.id.row_open_diagnostic).setOnClickListener(v -> openDiagnostic());
         findViewById(R.id.row_reboot_ihu).setOnClickListener(v -> confirmRebootIhu());
 

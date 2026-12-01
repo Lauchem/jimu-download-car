@@ -54,6 +54,8 @@
     <color name="short_file">#1B6E86</color>
     <color name="short_device">#285F9E</color>
     <color name="short_local_apk">#B4632A</color>
+    <color name="short_auto_start">#1B7A5A</color>
+    <color name="short_junk">#8A4B7B</color>
     <color name="short_apps_fg">#DCEBFF</color>
     <color name="short_mem_fg">#FFE2AE</color>
     <color name="short_qr_fg">#B6F0E0</color>
@@ -63,6 +65,8 @@
     <color name="short_diag_fg">#F0F0C0</color>
     <color name="short_reboot_fg">#FFE2AE</color>
     <color name="short_file_fg">#CDEBF5</color>
+    <color name="short_auto_start_fg">#C8F2E2</color>
+    <color name="short_junk_fg">#F0D6E8</color>
 
     <!-- 编辑态角标 / 拖拽 / 启动图标 -->
     <color name="edit_badge">#E24B4A</color>

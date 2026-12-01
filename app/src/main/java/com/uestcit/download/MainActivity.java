@@ -281,7 +281,10 @@ public class MainActivity extends ThemeActivity implements ShortcutAdapter.Liste
         switch (shortcut.action) {
             case ACTIVITY:
                 try {
-                    Class<?> cls = Class.forName(getPackageName() + "." + shortcut.target);
+                    // 用源码 package 而非 getPackageName()：后者返回 applicationId
+                    // (com.uestcit.download.car)，与真实类名 com.uestcit.download.* 不一致，换包名后会 ClassNotFound
+                    Class<?> cls = Class.forName(
+                            HomeShortcut.class.getPackage().getName() + "." + shortcut.target);
                     startActivity(new Intent(this, cls));
                 } catch (Exception e) {
                     Toast.makeText(this, "打开失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();

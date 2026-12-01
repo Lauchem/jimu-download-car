@@ -30,6 +30,8 @@ public final class HomeShortcut {
     public static final String ID_UPDATE = "update";
     public static final String ID_DIAG = "diag";
     public static final String ID_REBOOT = "reboot";
+    public static final String ID_AUTO_START = "auto_start";
+    public static final String ID_JUNK = "junk";
 
     public final String id;
     @StringRes public final int labelRes;
@@ -52,9 +54,9 @@ public final class HomeShortcut {
 
     /** 全部可用卡片，顺序即「添加」面板中的展示顺序。 */
     public static final List<HomeShortcut> ALL;
-    /** 默认上首页的 5 张，正好铺满一行：应用管理/扫码传APK/文件传输/U盘安装/本机信息。 */
+    /** 默认上首页：按参考图一行 5 张——应用管理/扫码传APK/文件传输/U盘安装/开机自启。 */
     public static final List<String> DEFAULT_IDS = Arrays.asList(
-            ID_APPS, ID_QR, ID_FILE, ID_USB, ID_DEVICE);
+            ID_APPS, ID_QR, ID_FILE, ID_USB, ID_AUTO_START);
 
     static {
         ALL = new ArrayList<>();
@@ -94,6 +96,12 @@ public final class HomeShortcut {
         ALL.add(new HomeShortcut(ID_REBOOT, R.string.shortcut_reboot_label,
                 R.string.shortcut_reboot_desc, R.drawable.ic_shortcut_reboot,
                 R.color.short_reboot, Action.REBOOT, null));
+        ALL.add(new HomeShortcut(ID_AUTO_START, R.string.shortcut_auto_start_label,
+                R.string.shortcut_auto_start_desc, R.drawable.ic_shortcut_auto_start,
+                R.color.short_auto_start, Action.ACTIVITY, "BootAutoStartActivity"));
+        ALL.add(new HomeShortcut(ID_JUNK, R.string.shortcut_junk_label,
+                R.string.shortcut_junk_desc, R.drawable.ic_shortcut_junk,
+                R.color.short_junk, Action.ACTIVITY, "JunkCleanActivity"));
     }
 
     /** 「添加快捷卡片」弹窗的分类，按使用频率从左到右、从上到下排列。 */
@@ -109,7 +117,8 @@ public final class HomeShortcut {
 
     public static final List<PickGroup> PICK_GROUPS = Arrays.asList(
             new PickGroup("传输与文件", ID_QR, ID_FILE, ID_USB, ID_LOCAL_APK),
-            new PickGroup("系统与安全", ID_APPS, ID_MEM, ID_DEVICE, ID_UNKNOWN, ID_UPDATE),
+            new PickGroup("系统与安全", ID_APPS, ID_MEM, ID_DEVICE, ID_UNKNOWN,
+                    ID_AUTO_START, ID_JUNK, ID_UPDATE),
             new PickGroup("厂内工具", ID_DIAG, ID_DEBUG, ID_REBOOT));
 
     public static HomeShortcut byId(String id) {

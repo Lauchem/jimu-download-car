@@ -13,8 +13,9 @@ import java.util.Set;
 public final class ShortcutPrefs {
 
     private static final String PREFS = "home_shortcuts";
-    // v1.8：默认卡改为 应用管理/扫码传APK/文件传输/U盘安装/本机信息，换 key 让老用户也看到新默认
-    private static final String KEY_ORDER = "order_v5";
+    // v1.2.2：默认卡按参考图改为 应用管理/扫码传APK/文件传输/U盘安装/开机自启
+    // 换 key 让老用户也看到新默认
+    private static final String KEY_ORDER = "order_v7";
 
     private final SharedPreferences prefs;
 
@@ -62,9 +63,21 @@ public final class ShortcutPrefs {
         prefs.edit().putString(KEY_ORDER, sb.toString()).apply();
     }
 
-    /** 恢复默认 4 张。 */
+    /** 恢复默认卡片集合（当前 5 张，铺满首行）。 */
     public void reset() {
         prefs.edit().putString(KEY_ORDER, join(HomeShortcut.DEFAULT_IDS)).apply();
+    }
+
+    private static void appendIfMissing(List<HomeShortcut> items, String id) {
+        for (HomeShortcut s : items) {
+            if (s.id.equals(id)) {
+                return;
+            }
+        }
+        HomeShortcut s = HomeShortcut.byId(id);
+        if (s != null) {
+            items.add(s);
+        }
     }
 
     private static String join(List<String> ids) {

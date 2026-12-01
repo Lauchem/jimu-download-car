@@ -124,6 +124,12 @@ final class AppInfoDialog {
     private void bindButtons(View v) {
         boolean self = admin.isSelf(packageName);
         ((Button) v.findViewById(R.id.app_info_open)).setOnClickListener(x -> openApp());
+        v.findViewById(R.id.app_info_full).setOnClickListener(x -> {
+            if (!TextUtils.isEmpty(packageName)) {
+                dialog.dismiss();
+                AppDetailFullActivity.open(activity, packageName);
+            }
+        });
         v.findViewById(R.id.app_info_settings).setOnClickListener(x -> openSettings());
         v.findViewById(R.id.app_info_backup).setOnClickListener(x -> backupApp());
         v.findViewById(R.id.app_info_perm).setOnClickListener(x -> openPermissions());

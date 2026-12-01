@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:layout_marginBottom="6dp"
+    android:paddingLeft="30dp"
+    android:paddingTop="10dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="10dp">
+
+    <CheckBox
+        android:id="@+id/junk_group_check"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="10dp" />
+
+    <TextView
+        android:id="@+id/junk_group_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="middle"
+        android:maxLines="1"
+        android:textColor="?attr/cTextPrimary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/junk_group_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="10dp"
+        android:textColor="?attr/cTextMuted"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/junk_group_size"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="?attr/cTextSecondary"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/junk_group_expand"
+        android:layout_width="24dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="6dp"
+        android:gravity="center"
+        android:textColor="?attr/cTextSecondary"
+        android:textSize="16sp" />
+</LinearLayout>

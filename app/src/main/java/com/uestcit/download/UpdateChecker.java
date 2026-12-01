@@ -106,13 +106,13 @@ public final class UpdateChecker {
                 + " newer=" + newer);
 
         StringBuilder msg = new StringBuilder();
-        msg.append("本机 ").append(localName).append(" (").append(localCode).append(")\n");
-        msg.append("远端 ").append(remoteName).append(" (")
+        msg.append("本机增强版 ").append(localName).append(" (").append(localCode).append(")\n");
+        msg.append("原作者官方版 ").append(remoteName).append(" (")
                 .append(remoteCode >= 0 ? remoteCode : "n/a").append(")\n");
         if (newer) {
-            msg.append("有新版本可用");
+            msg.append("原作者官方版有更新可用");
         } else {
-            msg.append("已是最新");
+            msg.append("原作者官方版已是最新");
         }
 
         return new UpdateInfo(localName, localCode, remoteName, remoteCode,

@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 应用管理卡片：图标 + 名称/包名 + 状态徽标 -->
+<!-- 应用管理网格卡片：图标 + 名称/包名 + 状态徽标（紧凑高密度，一行 6 个） -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="140dp"
+    android:layout_height="96dp"
     android:background="@drawable/bg_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="14dp">
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp">
 
     <FrameLayout
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:layout_marginRight="14dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginRight="10dp"
         android:background="@drawable/bg_icon_tile">
 
         <ImageView
             android:id="@+id/item_app_icon"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:layout_gravity="center"
             android:contentDescription="@null"
             android:scaleType="fitCenter" />
@@ -36,27 +37,27 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="?attr/cTextPrimary"
-            android:textSize="17sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/item_app_pkg"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="?attr/cTextSecondary"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/item_app_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="5dp"
             android:background="@drawable/bg_status_pill"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
-            android:textSize="12sp" />
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

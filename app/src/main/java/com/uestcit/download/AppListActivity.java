@@ -49,6 +49,7 @@ public class AppListActivity extends ThemeActivity {
     private LinearLayout detailBasic;
     private LinearLayout detailMore;
     private View detailOpenDialog;
+    private View detailOpenFull;
 
     private int filter = PackageAdminController.FILTER_ALL;
     private String query = "";
@@ -85,6 +86,7 @@ public class AppListActivity extends ThemeActivity {
         detailBasic = findViewById(R.id.detail_basic);
         detailMore = findViewById(R.id.detail_more);
         detailOpenDialog = findViewById(R.id.detail_open_dialog);
+        detailOpenFull = findViewById(R.id.detail_open_full);
 
         RecyclerView list = findViewById(R.id.list_apps);
         applyLayoutManager(list);
@@ -116,6 +118,11 @@ public class AppListActivity extends ThemeActivity {
         detailOpenDialog.setOnClickListener(v -> {
             if (selected != null) {
                 showInfoDialog(selected);
+            }
+        });
+        detailOpenFull.setOnClickListener(v -> {
+            if (selected != null) {
+                AppDetailFullActivity.open(this, selected.packageName);
             }
         });
 
@@ -154,9 +161,9 @@ public class AppListActivity extends ThemeActivity {
 
     private void applyLayoutManager(RecyclerView list) {
         if (gridMode) {
-            int span = 4;
+            int span = 6;
             list.setLayoutManager(new GridLayoutManager(this, span));
-            list.addItemDecoration(new GridSpacingDecoration(span, dp(12)));
+            list.addItemDecoration(new GridSpacingDecoration(span, dp(10)));
         } else {
             list.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(this));
             list.addItemDecoration(new GridSpacingDecoration(1, dp(10)));

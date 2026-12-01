@@ -21,6 +21,10 @@
     <string name="shortcut_diag_desc">厂内工具</string>
     <string name="shortcut_reboot_label">重启车机</string>
     <string name="shortcut_reboot_desc">高级操作</string>
+    <string name="shortcut_auto_start_label">开机自启</string>
+    <string name="shortcut_auto_start_desc">后台启动管理</string>
+    <string name="shortcut_junk_label">垃圾清理</string>
+    <string name="shortcut_junk_desc">清理安装残留</string>
 
     <string name="home_section_shortcuts">快捷工具</string>
     <string name="home_section_apps">可安装应用</string>
@@ -53,8 +57,8 @@
 
     <!-- 顶栏短注：强调免费/非官方，群号移入完整声明 -->
     <string name="disclaimer_short">免费 · 仅供学习研究使用 · 非官方版</string>
-    <!-- 设置「关于与更新」完整声明：署名、非官方、免费禁售、系统权限免责、交流群 -->
-    <string name="disclaimer_full">积木下载器 · 车机增强版 v1.2.0 (20)\n基于 ChainStrong 的项目 jimu-download 二次开发，非官方版本。\n原项目：github.com/a437936609/jimu-download\n\n本软件完全免费，仅供学习交流与个人使用，禁止任何形式的售卖或收费传播。\n如有人向您售卖本软件或相关服务，请立即要求退款。\n\n本软件涉及系统级权限（静默安装、应用管理等），请仅在自有设备上使用。\n使用即表示您知悉并同意：作者与二次开发者不对使用本软件所产生的任何直接或间接后果承担责任。\n\n交流 Q 群：742600403</string>
+    <!-- 设置「关于和更新」完整声明：署名、非官方、免费禁售、系统权限免责、交流群 -->
+    <string name="disclaimer_full">积木下载器 · 车机增强版 v1.2.5 (25)\n基于 ChainStrong 的项目 jimu-download 二次开发，非官方版本。\n原项目：github.com/a437936609/jimu-download\n\n本软件完全免费，仅供学习交流与个人使用，禁止任何形式的售卖或收费传播。\n如有人向您售卖本软件或相关服务，请立即要求退款。\n\n本软件涉及系统级权限（静默安装、应用管理等），请仅在自有设备上使用。\n使用即表示您知悉并同意：作者与二次开发者不对使用本软件所产生的任何直接或间接后果承担责任。\n\n交流 Q 群：742600403</string>
     <string name="settings">设置</string>
     <string name="back">返回</string>
     <string name="refresh">刷新</string>
@@ -68,7 +72,7 @@
     <string name="loading_more">加载中…</string>
     <string name="empty_apps">暂无应用，下拉刷新</string>
     <string name="settings_title">设置</string>
-    <string name="settings_section_update">关于与更新</string>
+    <string name="settings_section_update">关于和更新</string>
     <string name="settings_section_security">安全</string>
     <string name="settings_app_manage_entry">应用管理</string>
     <string name="settings_app_manage_hint">查看本机应用，强停 / 停用 / 权限 / 卸载</string>
@@ -118,6 +122,10 @@
     <string name="mem_stats_col_proc">进程</string>
     <string name="settings_unknown_entry">未知来源授权</string>
     <string name="settings_unknown_hint">为本机应用开启安装未知应用权限</string>
+    <string name="settings_auto_start_entry">开机自启</string>
+    <string name="settings_auto_start_hint">管理声明了开机广播的应用是否允许自启</string>
+    <string name="settings_junk_entry">垃圾清理</string>
+    <string name="settings_junk_hint">清理安装残留与可再生缓存</string>
     <string name="app_manage_title">应用管理</string>
     <string name="app_manage_search_hint">搜索应用名或包名</string>
     <string name="app_manage_loading">加载中…</string>
@@ -133,6 +141,8 @@
     <string name="app_row_meta_fmt">%1$s · %2$s · v%3$s</string>
     <string name="app_detail_select_hint">从左侧选择一个应用查看详情</string>
     <string name="app_detail_manage">管理操作</string>
+    <string name="app_detail_full">完整信息</string>
+    <string name="app_detail_full_title">应用完整信息</string>
     <string name="app_info_open">打开</string>
     <string name="app_info_settings">设置</string>
     <string name="app_info_section_basic">基本信息</string>
@@ -222,7 +232,8 @@
     <string name="file_xfer_title">网页文件管理器</string>
     <string name="file_xfer_guide">手机连接本车热点后，扫码或用浏览器打开下方地址，即可在网页里浏览、上传、下载、删除车机外部存储中的文件。请勿删除系统关键目录。\n提示：微信保存的文件通常在 Download/微信 目录中。</string>
     <string name="file_xfer_scope">范围：车机整个外部存储（系统关键目录受保护）</string>
-    <string name="settings_section_factory">厂内工具</string>
+    <string name="settings_section_factory">快捷工具</string>
+    <string name="settings_section_system">系统工具</string>
     <string name="settings_debug_entry">调测模式</string>
     <string name="settings_debug_warning">警告：仅调试时使用！开启后会显示局域网/模拟器调试地址，实车请勿开启。默认关闭。</string>
     <string name="settings_debug_on_title">开启调测模式？</string>
@@ -236,7 +247,9 @@
     <string name="settings_reboot_title">重启车机？</string>
     <string name="settings_reboot_msg">车机将立即重启，当前未保存的操作会丢失。</string>
     <string name="local_version_fmt">当前版本 %1$s (%2$d)</string>
-    <string name="update_idle">点击检测是否有新版本</string>
+    <!-- 明确：本包为增强版，更新检测/下载面向原作者官方版本，不会升级本增强版 -->
+    <string name="update_target_note">注：更新面向原作者官方版本（jimu-download），本增强版不会因此升级</string>
+    <string name="update_idle">点击检测原作者官方版本</string>
     <string name="unknown_title">未知来源授权</string>
     <string name="title_manage_unknown">安装未知应用</string>
     <string name="hint_manage_unknown">由积木下载器本机授权（替代 Settings.apk）。允许后返回原应用即可继续安装。</string>
@@ -247,4 +260,39 @@
     <string name="btn_unknown_close">关闭</string>
     <string name="toast_unknown_allowed">已允许安装未知应用</string>
     <string name="toast_unknown_denied">已拒绝安装未知应用</string>
+
+    <!-- 开机自启 -->
+    <string name="boot_auto_title">开机自启</string>
+    <string name="boot_hint">管理声明了开机广播的应用是否允许自启；禁止只关闭其开机接收器，不影响手动打开应用。</string>
+    <string name="boot_loading">正在读取开机广播接收器…</string>
+    <string name="boot_count_fmt">共 %1$d 个应用声明了开机自启</string>
+    <string name="boot_receiver_fmt">%1$d 个接收器</string>
+    <string name="boot_empty">未找到声明开机广播的应用</string>
+    <string name="boot_allow_all">全部允许</string>
+    <string name="boot_deny_all">全部拒绝</string>
+    <string name="boot_batch_fmt">已处理 %1$d / %2$d 个应用</string>
+
+    <!-- 垃圾清理 -->
+    <string name="junk_clean_title">垃圾清理</string>
+    <string name="junk_clean_safety">仅清理安装残留与可再生缓存，不会删除任务/主题/开天资源</string>
+    <string name="junk_clean_hint">点类别或目录名称展开，可勾选到单个文件</string>
+    <string name="junk_clean_scan">重新扫描</string>
+    <string name="junk_clean_select_all">全选</string>
+    <string name="junk_clean_deselect_all">取消全选</string>
+    <string name="junk_clean_action">一键清理</string>
+    <string name="junk_clean_scanning">正在扫描…</string>
+    <string name="junk_clean_working">正在清理…</string>
+    <string name="junk_clean_done_fmt">已清理 %1$s（%2$d 个文件）</string>
+    <string name="junk_clean_partial_fail">%1$d 个文件清理失败</string>
+    <string name="junk_clean_none_selected">请先勾选要清理的文件</string>
+    <string name="junk_clean_summary_fmt">可清理约 %1$s · %2$d 个文件</string>
+    <string name="junk_group_count_fmt">%1$d 个文件</string>
+    <string name="junk_cat_apk_title">安装包残留</string>
+    <string name="junk_cat_apk_hint">下载器留下的 APK 与微信/apk.1 副本（%1$d 个）</string>
+    <string name="junk_cat_ota_title">OTA 升级包</string>
+    <string name="junk_cat_ota_hint">系统更新留下的 OTA 包（%1$d 个）</string>
+    <string name="junk_cat_media_title">媒体缓存</string>
+    <string name="junk_cat_media_hint">缩略图与临时媒体文件（%1$d 个）</string>
+    <string name="junk_cat_public_title">公共 Download 导出</string>
+    <string name="junk_cat_public_hint">积木下载器导出的临时文件（%1$d 个）</string>
 </resources>

@@ -87,11 +87,35 @@
             android:screenOrientation="landscape"
             android:parentActivityName=".SettingsActivity" />
 
+        <!-- 应用管理 → 完整信息：安装/存储/系统标志/ABI/组件/权限/签名等全字段 -->
+        <activity
+            android:name=".AppDetailFullActivity"
+            android:exported="false"
+            android:label="@string/app_detail_full_title"
+            android:screenOrientation="landscape"
+            android:parentActivityName=".AppListActivity" />
+
         <!-- 设置 → 内存分析：整机可用 + 各应用 PSS/CPU -->
         <activity
             android:name=".ProcessMemStatsActivity"
             android:exported="false"
             android:label="@string/mem_stats_title"
+            android:screenOrientation="landscape"
+            android:parentActivityName=".SettingsActivity" />
+
+        <!-- 首页/设置 → 开机自启：启停声明了 BOOT_COMPLETED 的接收器 -->
+        <activity
+            android:name=".BootAutoStartActivity"
+            android:exported="false"
+            android:label="@string/boot_auto_title"
+            android:screenOrientation="landscape"
+            android:parentActivityName=".SettingsActivity" />
+
+        <!-- 首页/设置 → 垃圾清理：安装残留 / OTA / 媒体缓存 / 公共导出 -->
+        <activity
+            android:name=".JunkCleanActivity"
+            android:exported="false"
+            android:label="@string/junk_clean_title"
             android:screenOrientation="landscape"
             android:parentActivityName=".SettingsActivity" />
 

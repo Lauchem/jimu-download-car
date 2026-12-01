@@ -266,12 +266,26 @@
                             android:textSize="13sp" />
                     </LinearLayout>
 
-                    <Button
-                        android:id="@+id/detail_open_dialog"
-                        style="@style/Widget.Uestcit.Button.Accent"
+                    <LinearLayout
                         android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:text="@string/app_detail_manage" />
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/detail_open_full"
+                            style="@style/Widget.Uestcit.Button.Ghost"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:text="@string/app_detail_full" />
+
+                        <Button
+                            android:id="@+id/detail_open_dialog"
+                            style="@style/Widget.Uestcit.Button.Accent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginLeft="8dp"
+                            android:text="@string/app_detail_manage" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <View

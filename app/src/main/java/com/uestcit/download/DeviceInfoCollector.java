@@ -72,12 +72,16 @@ final class DeviceInfoCollector {
     Snapshot collect() {
         Snapshot s = new Snapshot();
         collectUsage(s);
+        // 与参考工具一致的 9 个分组：本机信息概览 + 系统 + 硬件 + 显示 + 存储
+        // + 网络 + 传感器 + 进程列表 + 系统属性
+        s.groups.add(buildDeviceGroup());
         s.groups.add(buildSystemGroup());
         s.groups.add(buildHardwareGroup());
         s.groups.add(buildDisplayGroup());
         s.groups.add(buildStorageGroup(s));
         s.groups.add(buildNetworkGroup());
         s.groups.add(buildSensorGroup());
+        s.groups.add(buildProcessGroup());
         s.groups.add(buildPropertiesGroup());
         return s;
     }
@@ -145,34 +149,97 @@ final class DeviceInfoCollector {
 
     // ------------------------------------------------------------------ 分组信息
 
-    private InfoGroup buildSystemGroup() {
-        InfoGroup g = new InfoGroup("系统信息");
+    /** 本机信息概览：设备 / 型号 / 系统版本（参考工具的第一个分组）。 */
+    private InfoGroup buildDeviceGroup() {
+        InfoGroup g = new InfoGroup("本机信息");
         try {
             PackageInfo pi = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
             g.add("应用版本", "积木下载器 v" + pi.versionName + " (" + pi.versionCode + ")");
         } catch (Exception e) {
             g.add("应用版本", "-");
         }
-        g.add("设备品牌", Build.BRAND);
-        g.add("制造商", Build.MANUFACTURER);
-        g.add("设备型号", Build.MODEL);
-        g.add("设备代号", Build.DEVICE);
-        g.add("产品名称", Build.PRODUCT);
-        g.add("硬件平台", Build.HARDWARE);
-        g.add("主板", Build.BOARD);
+        g.add("设备品牌 (BRAND)", Build.BRAND);
+        g.add("制造商 (MANUFACTURER)", Build.MANUFACTURER);
+        g.add("设备型号 (MODEL)", Build.MODEL);
+        g.add("设备代号 (DEVICE)", Build.DEVICE);
+        g.add("产品名称 (PRODUCT)", Build.PRODUCT);
+        g.add("硬件平台 (HARDWARE)", Build.HARDWARE);
+        g.add("主板 (BOARD)", Build.BOARD);
         g.add("Bootloader", Build.BOOTLOADER);
         g.add("Android ID", Settings.Secure.getString(
                 ctx.getContentResolver(), Settings.Secure.ANDROID_ID));
         g.add("Android 版本", Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")");
-        g.add("增量版本", Build.VERSION.INCREMENTAL);
-        g.add("构建类型", Build.TYPE);
-        g.add("构建标签", Build.TAGS);
-        g.add("构建时间", Build.TIME > 0
-                ? new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
-                .format(new java.util.Date(Build.TIME)) : "-");
-        g.add("构建指纹", Build.FINGERPRINT);
         g.add("系统开机时间", formatUptime(SystemClock.elapsedRealtime()));
         return g;
+    }
+
+    /** 系统信息：Build.VERSION.* 各类属性值（参考工具的第二个分组）。 */
+    private InfoGroup buildSystemGroup() {
+        InfoGroup g = new InfoGroup("系统信息");
+        g.add("Android 版本 (RELEASE)", Build.VERSION.RELEASE);
+        g.add("SDK 版本 (SDK_INT)", String.valueOf(Build.VERSION.SDK_INT));
+        g.add("增量版本 (INCREMENTAL)", Build.VERSION.INCREMENTAL);
+        g.add("版本代号 (CODENAME)", Build.VERSION.CODENAME);
+        g.add("安全补丁日期", Build.VERSION.SECURITY_PATCH);
+        g.add("预览版 SDK", Build.VERSION.PREVIEW_SDK_INT > 0
+                ? String.valueOf(Build.VERSION.PREVIEW_SDK_INT) : "-");
+        g.add("基线版本 (BASE_OS)", Build.VERSION.BASE_OS);
+        g.add("构建 ID (ID)", Build.ID);
+        g.add("显示版本 (DISPLAY)", Build.DISPLAY);
+        g.add("构建类型 (TYPE)", Build.TYPE);
+        g.add("构建标签 (TAGS)", Build.TAGS);
+        g.add("构建时间", Build.TIME > 0
+                ? new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+                .format(new java.util.Date(Build.TIME)) : "-");
+        g.add("构建指纹 (FINGERPRINT)", Build.FINGERPRINT);
+        g.add("构建主机 (HOST)", Build.HOST);
+        g.add("构建用户 (USER)", Build.USER);
+        g.add("CPU  ABI", Build.CPU_ABI);
+        g.add("CPU  ABI2", Build.CPU_ABI2);
+        g.add("支持 ABI", join(Build.SUPPORTED_ABIS, ", "));
+        g.add("支持 32 位 ABI", join(Build.SUPPORTED_32_BIT_ABIS, ", "));
+        g.add("支持 64 位 ABI", join(Build.SUPPORTED_64_BIT_ABIS, ", "));
+        return g;
+    }
+
+    /** 进程列表：当前可读取的运行进程（参考工具的「进程列表」分组）。 */
+    private InfoGroup buildProcessGroup() {
+        InfoGroup g = new InfoGroup("进程列表");
+        try {
+            ActivityManager am = (ActivityManager) ctx.getSystemService(Context.ACTIVITY_SERVICE);
+            List<ActivityManager.RunningAppProcessInfo> procs = am != null
+                    ? am.getRunningAppProcesses() : null;
+            if (procs == null || procs.isEmpty()) {
+                g.add("进程", "无读取权限");
+            } else {
+                g.add("进程数量", String.valueOf(procs.size()));
+                for (ActivityManager.RunningAppProcessInfo p : procs) {
+                    g.add(p.processName, "PID " + p.pid + " · 重要度 " + importance(p.importance));
+                }
+            }
+        } catch (Throwable t) {
+            g.add("进程", "-" + t.getClass().getSimpleName());
+        }
+        return g;
+    }
+
+    private static String importance(int level) {
+        if (level == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+            return "前台";
+        }
+        if (level == ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE) {
+            return "可见";
+        }
+        if (level == ActivityManager.RunningAppProcessInfo.IMPORTANCE_SERVICE) {
+            return "服务";
+        }
+        if (level == ActivityManager.RunningAppProcessInfo.IMPORTANCE_BACKGROUND) {
+            return "后台";
+        }
+        if (level == ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED) {
+            return "缓存";
+        }
+        return String.valueOf(level);
     }
 
     private InfoGroup buildHardwareGroup() {
@@ -212,14 +279,23 @@ final class DeviceInfoCollector {
         g.add("内部存储总量", Formatter.formatFileSize(ctx, s.storageTotal));
         g.add("内部存储可用", Formatter.formatFileSize(ctx, s.storageAvail));
         g.add("内部存储已用", Formatter.formatFileSize(ctx, s.storageUsed));
-        try {
-            StatFs stat = new StatFs("/storage/emulated/0");
-            g.add("外部存储总量", Formatter.formatFileSize(ctx, stat.getTotalBytes()));
-            g.add("外部存储可用", Formatter.formatFileSize(ctx, stat.getAvailableBytes()));
-        } catch (Throwable ignored) {
-            g.add("外部存储", "-");
-        }
+        addStoragePath(g, "共享存储 /storage/emulated/0", "/storage/emulated/0");
+        addStoragePath(g, "数据分区 /data", "/data");
+        addStoragePath(g, "系统分区 /system", "/system");
+        addStoragePath(g, "缓存分区 /cache", "/cache");
         return g;
+    }
+
+    private void addStoragePath(InfoGroup g, String label, String path) {
+        try {
+            StatFs stat = new StatFs(path);
+            long total = stat.getTotalBytes();
+            long avail = stat.getAvailableBytes();
+            g.add(label + " · 总量", Formatter.formatFileSize(ctx, total));
+            g.add(label + " · 可用", Formatter.formatFileSize(ctx, avail));
+        } catch (Throwable ignored) {
+            g.add(label, "-");
+        }
     }
 
     private InfoGroup buildNetworkGroup() {
@@ -257,10 +333,32 @@ final class DeviceInfoCollector {
             TelephonyManager tm = (TelephonyManager)
                     ctx.getSystemService(Context.TELEPHONY_SERVICE);
             g.add("设备 ID (IMEI)", tm != null ? tm.getDeviceId() : "-");
+            g.add("网络运营商", tm != null ? tm.getNetworkOperatorName() : "-");
+            g.add("SIM 状态", tm != null ? simState(tm.getSimState()) : "-");
         } catch (Throwable ignored) {
             g.add("设备 ID (IMEI)", "-");
         }
+        try {
+            g.add("主机名", java.net.InetAddress.getLocalHost().getHostName());
+        } catch (Throwable ignored) {
+            g.add("主机名", "-");
+        }
         return g;
+    }
+
+    private static String simState(int state) {
+        switch (state) {
+            case TelephonyManager.SIM_STATE_READY:
+                return "就绪";
+            case TelephonyManager.SIM_STATE_ABSENT:
+                return "无 SIM";
+            case TelephonyManager.SIM_STATE_PIN_REQUIRED:
+                return "需要 PIN";
+            case TelephonyManager.SIM_STATE_PUK_REQUIRED:
+                return "需要 PUK";
+            default:
+                return "未知 (" + state + ")";
+        }
     }
 
     private InfoGroup buildSensorGroup() {
@@ -287,13 +385,22 @@ final class DeviceInfoCollector {
     private InfoGroup buildPropertiesGroup() {
         InfoGroup g = new InfoGroup("系统属性");
         String[] keys = {
+                // ro.* 只读属性
                 "ro.build.version.release", "ro.build.version.sdk",
-                "ro.build.version.incremental", "ro.product.brand",
-                "ro.product.manufacturer", "ro.product.model",
-                "ro.product.device", "ro.product.board",
-                "ro.hardware", "ro.arch", "ro.bootloader",
-                "ro.serialno", "ro.build.type", "ro.build.tags",
-                "persist.sys.locale", "ro.product.locale"
+                "ro.build.version.incremental", "ro.build.version.codename",
+                "ro.build.version.security_patch", "ro.build.id",
+                "ro.build.display.id", "ro.build.type", "ro.build.tags",
+                "ro.build.date", "ro.build.date.utc", "ro.build.fingerprint",
+                "ro.build.host", "ro.build.user",
+                "ro.product.brand", "ro.product.manufacturer",
+                "ro.product.model", "ro.product.name", "ro.product.device",
+                "ro.product.board", "ro.product.cpu.abi", "ro.product.cpu.abilist",
+                "ro.hardware", "ro.arch", "ro.serialno", "ro.bootloader",
+                "ro.product.locale",
+                // persist.* 持久化属性
+                "persist.sys.locale", "persist.sys.language", "persist.sys.country",
+                "persist.sys.timezone", "persist.sys.usb.config",
+                "persist.device.vin", "persist.device.ihuid", "persist.device.xdsn"
         };
         for (String key : keys) {
             String value = systemProperty(key);
